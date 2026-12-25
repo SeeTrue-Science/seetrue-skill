@@ -41,6 +41,23 @@ The report in `seetrue_report.md` separates findings, open questions and ruled-o
 
 ## Install
 
+### Install with a prompt
+
+Paste this into Codex or Claude Code with local file and terminal access.
+
+```text
+Install SeeTrue Skill from https://github.com/SeeTrue-Science/seetrue-skill.git for my current assistant.
+Use ~/.codex/skills/seetrue for Codex or ~/.claude/skills/seetrue for Claude Code.
+If the destination already exists, check it and report its status without overwriting anything.
+Otherwise clone the repository there and review SKILL.md and the scripts before running any code.
+Create a separate Python 3.10+ virtual environment outside the skill directory.
+With that environment's Python, install pymupdf, pillow and openpyxl, then run
+python -B -m unittest discover -s tests -v from the skill directory.
+Report the install path, Python executable and test results. Explain how to invoke the skill in a new session.
+```
+
+### Manual installation
+
 Use Python 3.10+ in a virtual environment. Clone into a new skill directory. For Claude Code, replace `~/.codex/skills/seetrue` with `~/.claude/skills/seetrue` in both commands.
 
 ```sh
@@ -50,7 +67,9 @@ python -m pip install pymupdf pillow openpyxl
 python -B -m unittest discover -s tests -v
 ```
 
-Start a new session in the directory containing your paper. In Codex, try either request.
+### Start a review
+
+Start a new session in the directory containing your paper. If you used a virtual environment, tell the agent which Python executable to use. In Codex, try either request.
 
 > Use $seetrue to check the improvements in Table 2 of manuscript.pdf. Show the calculation for each row and flag any missing assumptions.
 
@@ -83,9 +102,24 @@ Start a new session in the directory containing your paper. In Codex, try either
 
 无法独立调用子任务时，主对话会依次完成三个阶段，并在报告中注明这一限制。
 
+### 用提示词安装
+
+将下面这段话复制给能访问本机文件和终端的 Codex 或 Claude Code。也可以按[命令行步骤](#manual-installation)手动安装。
+
+```text
+请从 https://github.com/SeeTrue-Science/seetrue-skill.git 为当前助手安装 SeeTrue Skill。
+Codex 安装到 ~/.codex/skills/seetrue，Claude Code 安装到 ~/.claude/skills/seetrue。
+如果目标目录已存在，只检查并告诉我安装状态，不要覆盖文件。
+否则将仓库克隆到目标目录，先检查 SKILL.md 和脚本，再运行代码。
+请在 Skill 目录外创建独立的 Python 3.10 或更高版本虚拟环境。
+用该环境安装 pymupdf、pillow 和 openpyxl，并在 Skill 目录下用该环境的 Python 运行
+python -B -m unittest discover -s tests -v
+最后告诉我安装路径、Python 解释器路径、测试结果，以及如何在新对话中调用它。
+```
+
 ### 如何使用
 
-按[安装步骤](#install)完成配置，在论文所在目录新开 Codex 对话，输入以下请求。
+安装后，在论文所在目录新开 Codex 对话。如果使用了虚拟环境，请告诉助手上一步返回的 Python 解释器路径。可以这样发起核查。
 
 > 用 $seetrue 核查 manuscript.pdf，结合 ./repo 中的代码和 ./data 中的补充表格。请用中文报告每项发现的原文位置、核验方法和建议，并单列未覆盖项。
 
