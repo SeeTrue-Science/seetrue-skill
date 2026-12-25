@@ -1,5 +1,7 @@
 # SeeTrue Skill
 
+[![中关村学院 GitHub 组织](https://img.shields.io/badge/Linked%20to-bjzgcai%20Org-blue?logo=github)](https://github.com/bjzgcai)
+
 [SeeTrue](https://seetrue.science) · Manuscript verification for coding agents
 
 The main conversation coordinates up to four parallel reviewers for citations, manuscript consistency, code alignment and numerical or figure checks. An independent reviewer samples original evidence and challenges each candidate. The main conversation verifies the evidence and writes the report. Hosts without delegation use separate serial passes.
