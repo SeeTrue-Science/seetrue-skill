@@ -29,17 +29,13 @@ The main agent is the conversation you started. It assigns up to four review age
 
 The Python helpers extract evidence, flag patterns and check references to files and lines. The agents read the sources and evaluate each claim.
 
-**Why a second pass?** A discrepancy can disappear once you check the definition of a metric. The rebuttal reviewer samples an important claim before seeing the first reviewers’ conclusions, even if they found nothing. The main conversation rechecks high-severity, disputed and newly raised findings against the originals.
+## Review stages
 
-When authorized and supported, up to four reviewers work independently in parallel, followed by a fresh rebuttal reviewer. Otherwise the agent performs separate passes in sequence and records that limitation.
+1. **Initial review.** Up to four agents independently check the available materials and record evidence and gaps.
+2. **Rebuttal.** A fresh agent samples a key claim before reading the initial findings, even if none were reported. It then looks for counterevidence to each finding.
+3. **Final review.** The main agent rechecks high-severity, disputed and new findings against the original sources and repeats the relevant calculations.
 
-## What a finding looks like
-
-*Illustrative example with invented numbers*
-
-> **Table 2, p. 4 · Reported mean**<br>
-> The table shows 80% and 90% for two subsets and reports 88% overall. The unweighted mean is 85%. The appendix gives subset sizes of 20 and 80, so the pooled result is (16 + 72) / 100 = 88%.<br>
-> **Decision** — Rule out the arithmetic error. If the subset sizes were unavailable, leave the aggregation method as an open question.
+If independent agents are unavailable or unauthorized, the main agent performs the stages in sequence and notes this limitation.
 
 The report in `seetrue_report.md` separates findings, open questions and ruled-out leads. Each track records its coverage and gaps. Confirmed bibliography corrections also produce `fixes.bib`.
 
@@ -79,11 +75,13 @@ Start a new session in the directory containing your paper. In Codex, try either
 | 代码 | 论文和本地代码仓库 | 评测时生效的配置是否覆盖了论文写明的指标？ |
 | 数值与图表 | PDF，可附 CSV、TSV、XLSX | 根据样本量、计分方式和舍入规则，能否得到图中的分数？ |
 
-### 为什么要分初审、反驳和终审
+### 核查流程
 
-例如，表中两组准确率分别是 80% 和 90%，论文却写总体准确率为 88%。初审算出简单平均值为 85%，提出疑问。复核时查到附录中两组各有 20 和 80 个样本，合计答对 16 + 72 = 88 个。按样本汇总后，原文的 88% 成立。**如果缺少分组样本量，报告会把它列为待确认问题。** 这是虚构示例。
+1. **初审**。主对话根据材料分工，最多四名初审者并行核查，分别记录证据和未覆盖项。
+2. **反驳**。复核者先独立抽查原文中的关键结论，再阅读初审结果，逐项寻找反证。即使初审没有发现问题，也会抽查。
+3. **终审**。主对话对照原始材料，复核重大问题、争议项和新发现，重做相关计算并出具报告。
 
-主对话根据材料分工，最多并行启动四名初审者。复核者先独立抽查原文，再逐条寻找反证。即使初审零发现，也会抽查。最后由主对话回看关键证据、复算并出具报告。无法使用独立子任务时，改为串行核查并注明限制。
+无法独立调用子任务时，主对话会依次完成三个阶段，并在报告中注明这一限制。
 
 ### 如何使用
 
