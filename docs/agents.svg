@@ -1,0 +1,130 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720" font-family="Arial, sans-serif">
+  <title>SeeTrue multi-agent review</title>
+  <desc>The main agent assigns up to four reviewers, gathers their findings, and makes the final decision after an independent rebuttal.</desc>
+  <defs>
+    <g id="bot">
+      <path d="M0 -17V-24M-28 -4V5M28 -4V5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cy="-25" r="4" fill="currentColor"/>
+      <rect x="-24" y="-18" width="48" height="39" rx="13" fill="currentColor"/>
+      <rect x="-18" y="-11" width="36" height="23" rx="9" fill="white"/>
+      <path d="M-7 -2V3M7 -2V3" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <path id="arrow" d="M-6 -9L0 0 6 -9Z" fill="#70879b"/>
+  </defs>
+  <rect width="1080" height="720" rx="20" fill="#f7f9fc"/>
+  <g stroke="#70879b" stroke-width="2" fill="none">
+    <path d="M540 104V131M150 165V143Q150 131 162 131H918Q930 131 930 143V165M410 131V165M670 131V165"/>
+    <path d="M150 313V331Q150 343 162 343H918Q930 343 930 331V313M410 313V343M670 313V343M540 343V367M540 459V486M540 578V605"/>
+  </g>
+  <use xlink:href="#arrow" x="150" y="169"/>
+  <use xlink:href="#arrow" x="410" y="169"/>
+  <use xlink:href="#arrow" x="670" y="169"/>
+  <use xlink:href="#arrow" x="930" y="169"/>
+  <use xlink:href="#arrow" x="540" y="371"/>
+  <use xlink:href="#arrow" x="540" y="490"/>
+  <use xlink:href="#arrow" x="540" y="609"/>
+  <g transform="translate(236 16)">
+    <rect width="608" height="88" rx="16" fill="#e4f5f2" stroke="#94cdc3" stroke-width="1.5"/>
+    <g transform="translate(52 44)" color="#08756d">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M0 -9L2.5 -3 9 0 2.5 3 0 9 -2.5 3 -9 0 -2.5 -3Z" fill="white" stroke="none"/>
+      </g>
+    </g>
+    <text x="110" y="36" font-size="24" font-weight="bold" fill="#08756d">Main agent</text>
+    <text x="110" y="66" font-size="21" fill="#243952">Set the scope and assign up to four reviewers</text>
+  </g>
+  <g transform="translate(236 371)">
+    <rect width="608" height="88" rx="16" fill="#e4f5f2" stroke="#94cdc3" stroke-width="1.5"/>
+    <g transform="translate(52 44)" color="#08756d">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M0 -9L2.5 -3 9 0 2.5 3 0 9 -2.5 3 -9 0 -2.5 -3Z" fill="white" stroke="none"/>
+      </g>
+    </g>
+    <text x="110" y="36" font-size="24" font-weight="bold" fill="#08756d">Main agent</text>
+    <text x="110" y="66" font-size="21" fill="#243952">Merge candidates and record gaps</text>
+  </g>
+  <g transform="translate(236 490)">
+    <rect width="608" height="88" rx="16" fill="#fff1f5" stroke="#e1afbf" stroke-width="1.5"/>
+    <g transform="translate(52 44)" color="#ae4263">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <circle cx="-2" cy="-2" r="6"/><path d="M3 3L8 8" stroke-width="3"/>
+      </g>
+    </g>
+    <text x="110" y="36" font-size="24" font-weight="bold" fill="#ae4263">Rebuttal agent</text>
+    <text x="110" y="66" font-size="21" fill="#243952">Sample the source, then challenge each finding</text>
+  </g>
+  <g transform="translate(236 609)">
+    <rect width="608" height="88" rx="16" fill="#e4f5f2" stroke="#94cdc3" stroke-width="1.5"/>
+    <g transform="translate(52 44)" color="#08756d">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M0 -9L2.5 -3 9 0 2.5 3 0 9 -2.5 3 -9 0 -2.5 -3Z" fill="white" stroke="none"/>
+      </g>
+    </g>
+    <text x="110" y="36" font-size="24" font-weight="bold" fill="#08756d">Main agent</text>
+    <text x="110" y="66" font-size="21" fill="#243952">Recheck the evidence and write the report</text>
+  </g>
+  <g transform="translate(30 169)">
+    <rect width="240" height="144" rx="16" fill="white" stroke="#cdd8e4" stroke-width="1.5"/>
+    <g transform="translate(116 44)" color="#3263bc">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M-8 5l3 -5h-3v-5h5v5l-3 5zM2 5l3 -5H2v-5h5v5L4 5Z" fill="white" stroke-width="1"/>
+      </g>
+    </g>
+    <g text-anchor="middle">
+      <text x="120" y="100" font-size="22" font-weight="bold" fill="#3263bc">Citation agent</text>
+      <text x="120" y="127" font-size="18" fill="#354b64">Check references</text>
+    </g>
+  </g>
+  <g transform="translate(290 169)">
+    <rect width="240" height="144" rx="16" fill="white" stroke="#cdd8e4" stroke-width="1.5"/>
+    <g transform="translate(116 44)" color="#7851bd">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M-6 -8H3L6 -5V8H-6ZM-2 -2H2M-2 2H2"/>
+      </g>
+    </g>
+    <g text-anchor="middle">
+      <text x="120" y="100" font-size="22" font-weight="bold" fill="#7851bd">Manuscript agent</text>
+      <text x="120" y="127" font-size="18" fill="#354b64">Compare claims</text>
+    </g>
+  </g>
+  <g transform="translate(550 169)">
+    <rect width="240" height="144" rx="16" fill="white" stroke="#cdd8e4" stroke-width="1.5"/>
+    <g transform="translate(116 44)" color="#147999">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M-5 -4L-9 0 -5 4M5 -4L9 0 5 4M2 -7L-2 7"/>
+      </g>
+    </g>
+    <g text-anchor="middle">
+      <text x="120" y="100" font-size="22" font-weight="bold" fill="#147999">Code agent</text>
+      <text x="120" y="127" font-size="18" fill="#354b64">Trace code paths</text>
+    </g>
+  </g>
+  <g transform="translate(810 169)">
+    <rect width="240" height="144" rx="16" fill="white" stroke="#cdd8e4" stroke-width="1.5"/>
+    <g transform="translate(116 44)" color="#b15a11">
+      <use xlink:href="#bot"/>
+      <g transform="translate(22 15)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle r="15" fill="currentColor" stroke-width="3"/>
+        <path d="M-6 6V1M0 6V-6M6 6V-2" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g text-anchor="middle">
+      <text x="120" y="100" font-size="22" font-weight="bold" fill="#b15a11">Numerical agent</text>
+      <text x="120" y="127" font-size="18" fill="#354b64">Check figures and data</text>
+    </g>
+  </g>
+</svg>

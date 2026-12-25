@@ -23,22 +23,11 @@ Start with a PDF for a manuscript review or a BibTeX file for a bibliography che
 
 ## How it works
 
-The main conversation coordinates the review and makes the final decisions. The Python helpers extract evidence, flag patterns and check references to files and lines. The agent reads the sources and evaluates each claim.
+The main agent is the conversation you started. It assigns up to four review agents based on the available materials, merges their findings and writes the final report after a separate rebuttal agent challenges the evidence.
 
-```mermaid
-flowchart TD
-    A["Main conversation · set scope and prepare evidence"]
-    A --> C["Citations"]
-    A --> P["Manuscript"]
-    A --> K["Code"]
-    A --> N["Numbers and figures"]
-    C --> M["Main conversation · merge candidates and record gaps"]
-    P --> M
-    K --> M
-    N --> M
-    M --> R["Rebuttal · sample the source, then challenge each candidate"]
-    R --> J["Main conversation · recheck evidence and write the report"]
-```
+![The same main agent coordinates up to four parallel agents for citations, manuscript, code and numerical checks, gathers their findings and makes the final decision after rebuttal.](docs/agents.svg)
+
+The Python helpers extract evidence, flag patterns and check references to files and lines. The agents read the sources and evaluate each claim.
 
 **Why a second pass?** A discrepancy can disappear once you check the definition of a metric. The rebuttal reviewer samples an important claim before seeing the first reviewers’ conclusions, even if they found nothing. The main conversation rechecks high-severity, disputed and newly raised findings against the originals.
 
